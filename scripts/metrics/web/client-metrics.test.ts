@@ -312,6 +312,10 @@ describe("report math", () => {
     expect(summaryTable(quiet)).toContain(
       "| streaming: on an idle thread | 1 | 3 | 12 | 12 | TimelineRow 12 |",
     );
+    expect([...flatten(quiet).keys()]).toEqual([
+      "idle.on an idle thread.renders",
+      "idle.on an idle thread.commits",
+    ]);
   });
 });
 
